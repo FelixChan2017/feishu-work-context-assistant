@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>飞书工作上下文助手</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="chat-container">
+      <header class="chat-header">
+        <div class="header-left">
+          <h1>飞书助手</h1>
+          <span id="statusBadge" class="badge idle">
+            <span></span>
+            <strong>正在检查</strong>
+          </span>
+        </div>
+        <button id="newChatButton" class="text-button" title="新对话">+ 新对话</button>
+      </header>
+
+      <div id="contextBar" class="context-bar hidden">
+        <span class="context-icon">&#128196;</span>
+        <span id="contextLabel"></span>
+      </div>
+
+      <div id="chatMessages" class="chat-messages" aria-live="polite">
+        <div class="welcome">
+          <div class="welcome-icon">&#9997;</div>
+          <p>问点什么？</p>
+          <p class="hint">点击下方快捷按钮，或直接输入问题</p>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="quick-chips" id="quickChips">
+          <button data-msg="最近一周我做了什么？">最近一周做了什么</button>
+          <button data-msg="今天各群聊了什么？">今天群聊摘要</button>
+          <button data-msg="总结本周工作，列出待办。">总结本周工作</button>
+          <button data-msg="这个页面讲了什么？">总结当前页面</button>
+        </div>
+        <div class="input-row">
+          <textarea
+            id="chatInput"
+            rows="1"
+            placeholder="输入问题……"
+            autofocus
+          ></textarea>
+          <button id="sendButton" class="primary" disabled>发送</button>
+        </div>
+      </div>
+    </div>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

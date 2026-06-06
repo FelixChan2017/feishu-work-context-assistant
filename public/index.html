@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>飞书豆包语音助手</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div>
+          <p class="eyebrow">豆包实时语音 + Lark CLI</p>
+          <h1>飞书工作上下文助手</h1>
+          <p class="lede">
+            自动汇总近期聊天、文档和妙记，也能理解当前打开的飞书页面。
+          </p>
+        </div>
+        <div id="connectionBadge" class="badge idle">
+          <span></span>
+          <strong>尚未连接</strong>
+        </div>
+      </header>
+
+      <section class="setup card">
+        <label for="minuteInput">当前飞书页面 <span>插件会自动识别</span></label>
+        <div class="input-row">
+          <input
+            id="minuteInput"
+            type="text"
+            placeholder="飞书文档或妙记链接"
+            autocomplete="off"
+          />
+          <button id="startButton" class="primary">开始语音对话</button>
+          <button id="screenButton" class="secondary" disabled>共享屏幕</button>
+          <button id="stopButton" class="secondary" disabled>结束</button>
+        </div>
+        <p id="setupHint" class="hint">
+          连接后可以直接说：“最近我做了什么”或“今天各群聊了什么”。
+        </p>
+      </section>
+
+      <section class="workspace">
+        <article class="card conversation">
+          <div class="section-title">
+            <h2>实时字幕</h2>
+            <button id="clearButton" class="text-button">清空</button>
+          </div>
+          <div id="messages" class="messages" aria-live="polite">
+            <div class="empty-state">
+              <div class="orb"></div>
+              <p>开始连接后，直接自然说话即可。</p>
+            </div>
+          </div>
+        </article>
+
+        <aside class="card activity">
+          <div class="section-title">
+            <h2>查询动态</h2>
+          </div>
+          <div id="activityLog" class="activity-log">
+            <p class="muted">飞书文档、妙记查询和屏幕共享状态会显示在这里。</p>
+          </div>
+        </aside>
+      </section>
+
+      <footer>
+        <p>
+          飞书操作只读。火山引擎密钥仅保存在本机服务端。
+        </p>
+      </footer>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

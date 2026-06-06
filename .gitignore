@@ -1,0 +1,8 @@
+.env
+voicechat.config.json
+.cache/
+minutes/
+node_modules/
+npm-debug.log*
+public/app.js
+.server.*.log
